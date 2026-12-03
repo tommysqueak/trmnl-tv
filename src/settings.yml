@@ -15,3 +15,9 @@ polling_headers: ''
 name: My Plugin
 description: ''
 refresh_interval: 1440
+custom_fields:
+  - keyname: author_bio
+    field_type: author_bio
+    name: Author bio
+    github_url: https://github.com/tommysqueak
+    optional: true
