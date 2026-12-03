@@ -26,7 +26,7 @@ flowchart LR
 | `src/` | Everything functional: `settings.yml` manifest, four `*.liquid` views, `shared.liquid` partial, `transform.py.example` stub |
 | `tests/` | `plugin_spec.rb` — the whole suite |
 | `bin/trmnlp` | Bash shim for the CLI: prefers gem-installed `trmnl_preview`, falls back to Docker `trmnl/trmnlp` |
-| `.github/workflows/trmnl.yml` | CI: lint, dockerized test, auto-push to device on `main` |
+| `.github/workflows/trmnl.yml` | CI: lint, dockerized test, manual push to device |
 | `trmnl-tv-guide/` (nested) | Stray `.git` metadata only — never edit or treat as source |
 
 ## Development Commands
@@ -41,7 +41,7 @@ flowchart LR
 | Deploy | `trmnlp push --force` (needs `TRMNL_API_KEY`) |
 | Sync hosted recipe | `trmnlp pull` (regenerates `src/settings.yml`) |
 
-CI (`.github/workflows/trmnl.yml`) runs lint + dockerized tests on every PR/push, then `trmnlp push --force` on pushes to `main`.
+CI (`.github/workflows/trmnl.yml`) runs lint + dockerized tests on every PR/push to `main` (manual dispatch runs them on any branch); `trmnlp push --force` runs only on manual `workflow_dispatch` from `main`.
 
 ## Code Conventions & Common Patterns
 
